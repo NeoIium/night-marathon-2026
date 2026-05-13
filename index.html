@@ -719,14 +719,20 @@ const OFFICIAL = {
   *{box-sizing:border-box}
   html,body{margin:0;background:linear-gradient(180deg,#070a13 0%,#0b0f1a 100%);color:var(--text);font-family:var(--font)}
   body{min-height:100vh;padding:24px;max-width:1500px;margin:0 auto}
+  @media (max-width:900px){ body{padding:12px} }
   h1{font-size:28px;margin:0;letter-spacing:.3px}
-  h2{font-size:14px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin:0 0 12px 0;font-weight:600;display:flex;align-items:center;gap:8px}
+  @media (max-width:900px){ h1{font-size:19px;line-height:1.2} }
+  h2{font-size:14px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin:0 0 12px 0;font-weight:600;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  @media (max-width:900px){ h2{font-size:11px;letter-spacing:1px;margin-bottom:8px} h2 .h2-tag{display:none} }
   h2 .h2-tag{font-size:10px;background:var(--panel2);color:var(--accent);padding:2px 6px;border-radius:4px;letter-spacing:.5px}
-  .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+  .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
   .hero .sub{color:var(--muted);font-size:13px;margin-top:6px}
   .hero .accent{color:var(--accent);font-weight:700}
+  @media (max-width:900px){ .hero{margin-bottom:10px;padding-bottom:10px} .hero .sub{font-size:11px;margin-top:3px} }
   .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:16px}
+  @media (max-width:900px){ .grid{gap:10px;margin-bottom:10px} }
   .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  @media (max-width:900px){ .card{padding:12px;border-radius:10px} }
   .span-3{grid-column:span 3} .span-4{grid-column:span 4} .span-5{grid-column:span 5}
   .span-6{grid-column:span 6} .span-7{grid-column:span 7} .span-8{grid-column:span 8}
   .span-9{grid-column:span 9} .span-12{grid-column:span 12}
@@ -748,6 +754,28 @@ const OFFICIAL = {
   table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
   th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
   th{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel);z-index:1}
+  @media (max-width:900px){
+    table{font-size:11px}
+    th,td{padding:6px 4px}
+    th{font-size:10px;letter-spacing:.5px}
+    .scroll{max-height:480px}
+    .map-legend{gap:8px;font-size:10px}
+    .map-legend i{width:10px;height:10px}
+    .map-controls{gap:6px}
+    .switch button{padding:6px 9px;font-size:11px}
+    input[type="text"],input[type="number"],select{padding:7px 8px;font-size:12px}
+    label{font-size:10px}
+    .stat-pair{font-size:12px;padding:5px 0}
+    .checklist{columns:1}
+    .badge{font-size:10px;padding:2px 6px}
+    .kpi{font-size:24px}
+    .hide-mobile{display:none !important}
+    /* tighten map controls row */
+    .map-controls{margin-top:8px}
+  }
+  @media (min-width:901px){
+    /* In case any details panel was open on mobile, override on desktop wide screens */
+  }
   tr.now{background:rgba(255,106,0,.12);box-shadow:inset 3px 0 0 var(--accent)}
   tr.aid{background:rgba(61,220,151,.07)}
   td.km{color:var(--accent);font-weight:700;font-size:14px}
@@ -763,6 +791,7 @@ const OFFICIAL = {
   .chart-wrap{position:relative;height:200px;width:100%}
   .chart-wrap canvas{position:absolute;inset:0}
   #map{height:600px;border-radius:10px;overflow:hidden;background:#0a0d16}
+  @media (max-width:900px){ #map{height:380px} }
   .leaflet-container{background:#0a0d16}
   .km-marker{background:var(--accent);color:#111;border:2px solid #fff;border-radius:50%;width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;font-family:var(--font);box-shadow:0 2px 6px rgba(0,0,0,.4)}
   .km-marker.minor{background:#1a2236;color:var(--muted);border-color:#243049;width:16px;height:16px;font-size:9px}
@@ -810,6 +839,35 @@ const OFFICIAL = {
   .runner-status-row .info b{color:var(--text);font-variant-numeric:tabular-nums}
   .runner-status-row.pre{opacity:.55}
   .runner-status-row.done{border-left-color:var(--good)}
+  @media (max-width:900px){
+    .runner-status-row{padding:7px 8px;gap:8px;margin-bottom:4px}
+    .runner-status-row .name{font-size:12px;min-width:64px}
+    .runner-status-row .info{font-size:11px;line-height:1.4}
+    .scrubber-time{font-size:26px}
+    .scrubber-meta{font-size:11px;margin:4px 0 8px}
+    .scrubber-ctrl{gap:4px;margin-top:8px}
+    .scrubber-ctrl button{padding:7px 10px;font-size:11px;min-width:42px}
+    .runner-card{padding:10px;margin-bottom:6px}
+    .runner-grid{grid-template-columns:1fr 1fr;gap:6px}
+    .ring{width:110px;height:110px}
+    .ring svg{width:110px;height:110px}
+    .ring-text b{font-size:18px}
+  }
+  /* Collapsible section pattern: <details class="section"> */
+  details.section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-bottom:16px}
+  details.section[open]{padding:18px}
+  details.section > summary{list-style:none;cursor:pointer;padding:14px 0;font-size:14px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:600;display:flex;align-items:center;gap:8px;user-select:none}
+  details.section > summary::-webkit-details-marker{display:none}
+  details.section > summary::after{content:"▾";margin-left:auto;color:var(--accent);transition:transform .15s}
+  details.section[open] > summary::after{transform:rotate(180deg)}
+  details.section[open] > summary{padding:0 0 12px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+  @media (max-width:900px){
+    details.section{padding:0 12px;border-radius:10px;margin-bottom:10px}
+    details.section[open]{padding:12px}
+    details.section > summary{padding:10px 0;font-size:11px;letter-spacing:1px}
+    details.section > summary .h2-tag{display:none}
+    details.section[open] > summary{padding:0 0 8px 0;margin-bottom:10px}
+  }
   .checklist{list-style:none;padding:0;margin:0;font-size:13px;columns:2;column-gap:14px}
   .checklist li{padding:5px 0;break-inside:avoid}
   .checklist input{margin-right:8px;accent-color:var(--accent)}
@@ -852,17 +910,17 @@ const OFFICIAL = {
       </div>
       <input type="range" id="scrub" min="-1800" max="14400" value="0" step="10" />
       <div class="scrubber-ctrl">
-        <button data-d="-300">−5m</button>
+        <button data-d="-300" class="hide-mobile">−5m</button>
         <button data-d="-60">−1m</button>
-        <button data-d="-10">−10s</button>
+        <button data-d="-10" class="hide-mobile">−10s</button>
         <button class="play" id="playBtn">▶ Play</button>
-        <button data-d="10">+10s</button>
+        <button data-d="10" class="hide-mobile">+10s</button>
         <button data-d="60">+1m</button>
-        <button data-d="300">+5m</button>
+        <button data-d="300" class="hide-mobile">+5m</button>
         <button class="live" id="liveBtn">⏱ LIVE</button>
-        <button data-d="reset">Gun</button>
-        <button class="ghost" id="demoBtn" title="Pretend the gun just went off — for testing live tracking before race day">🎬 Demo now</button>
-        <select id="playSpeed" style="max-width:80px;font-size:11px">
+        <button data-d="reset" class="hide-mobile">Gun</button>
+        <button class="ghost" id="demoBtn" title="Pretend the gun just went off — for testing live tracking before race day">🎬 Demo</button>
+        <select id="playSpeed" class="hide-mobile" style="max-width:80px;font-size:11px">
           <option value="1">1×</option><option value="5">5×</option><option value="15">15×</option>
           <option value="60" selected>60×</option><option value="300">300×</option>
         </select>
@@ -876,16 +934,15 @@ const OFFICIAL = {
   </div>
 </div>
 
-<div class="grid">
-  <div class="card span-12">
-    <h2>The crew <span class="h2-tag">edit names · targets · start delay</span>
-      <button class="btn ghost" id="addRunner" style="margin-left:auto;font-size:11px;padding:6px 10px">+ Add runner</button>
-      <button class="btn ghost" id="resetRunners" style="font-size:11px;padding:6px 10px">Reset defaults</button>
-    </h2>
-    <div id="runnersGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px"></div>
-    <div class="small" style="margin-top:10px">Auto-saved in this browser. Eric's relay leg is computed from the 3 official team-run handoff points (km 13.2 / 20.6 / 34.4 of the marathon).</div>
+<details class="section">
+  <summary>Edit the crew <span class="h2-tag">names · goal · pace · start delay</span></summary>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px;flex-wrap:wrap">
+    <button class="btn ghost" id="addRunner" style="font-size:11px;padding:6px 10px">+ Add runner</button>
+    <button class="btn ghost" id="resetRunners" style="font-size:11px;padding:6px 10px">Reset defaults</button>
   </div>
-</div>
+  <div id="runnersGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px"></div>
+  <div class="small" style="margin-top:10px">Auto-saved in this browser. Eric's relay leg is computed from the 3 official team-run handoff points (km 13.2 / 20.6 / 34.4 of the marathon).</div>
+</details>
 
 <div class="grid">
   <div class="card span-12">
@@ -925,9 +982,8 @@ const OFFICIAL = {
   </div>
 </div>
 
-<div class="grid">
-  <div class="card span-8">
-    <h2>Half marathon splits <span class="h2-tag">official km positions</span></h2>
+<details class="section" open>
+  <summary>Half marathon splits <span class="h2-tag">official km positions</span></summary>
     <div class="row" style="margin-bottom:8px">
       <div style="flex:0 0 220px">
         <label>Splits for</label>
@@ -946,49 +1002,45 @@ const OFFICIAL = {
         <tbody></tbody>
       </table>
     </div>
-  </div>
+</details>
 
-  <div class="card span-4">
-    <h2>Elevation <span class="h2-tag">approx.</span></h2>
-    <div class="chart-wrap"><canvas id="elevChart"></canvas></div>
-    <div class="small" style="margin-top:8px" id="elevSummary">—</div>
-  </div>
-</div>
+<details class="section">
+  <summary>Elevation profile</summary>
+  <div class="chart-wrap"><canvas id="elevChart"></canvas></div>
+  <div class="small" style="margin-top:8px" id="elevSummary">—</div>
+</details>
 
-<div class="grid">
-  <div class="card span-4" id="weatherCard">
-    <h2>Race-day weather <span class="h2-tag">open-meteo</span></h2>
-    <div id="weatherNow" class="weather-now"><div class="weather-icon">⏳</div><div><div class="temp">—</div><div class="small" id="weatherDesc">loading…</div></div></div>
-    <div id="weatherHours" style="margin-top:12px"></div>
-    <div class="small" style="margin-top:10px" id="weatherAdvice">—</div>
-  </div>
+<details class="section">
+  <summary>Race-day weather <span class="h2-tag">open-meteo</span></summary>
+  <div id="weatherNow" class="weather-now"><div class="weather-icon">⏳</div><div><div class="temp">—</div><div class="small" id="weatherDesc">loading…</div></div></div>
+  <div id="weatherHours" style="margin-top:12px"></div>
+  <div class="small" style="margin-top:10px" id="weatherAdvice">—</div>
+</details>
 
-  <div class="card span-8">
-    <h2>Practical info</h2>
-    <div class="stat-pair"><span>Date / gun</span><b>Sat 16 May · 19:00</b></div>
-    <div class="stat-pair"><span>Start & finish</span><b>Luxexpo Kirchberg</b></div>
-    <div class="stat-pair"><span>Half time limit</span><b>3 h 25</b></div>
-    <div class="stat-pair"><span>Marathon time limit</span><b>6 h 00</b></div>
-    <div class="stat-pair"><span>Aid stations (official)</span><b id="aidCount">—</b></div>
-    <div class="stat-pair"><span>Music points</span><b id="musicCount">—</b></div>
-    <div class="stat-pair"><span>Chip timing</span><b>Mylaps RFID</b></div>
-    <div class="stat-pair"><span>Contact</span><b>+352 26 68 77 01</b></div>
-  </div>
-</div>
+<details class="section">
+  <summary>Practical info</summary>
+  <div class="stat-pair"><span>Date / gun</span><b>Sat 16 May · 19:00</b></div>
+  <div class="stat-pair"><span>Start & finish</span><b>Luxexpo Kirchberg</b></div>
+  <div class="stat-pair"><span>Half time limit</span><b>3 h 25</b></div>
+  <div class="stat-pair"><span>Marathon time limit</span><b>6 h 00</b></div>
+  <div class="stat-pair"><span>Aid stations (official)</span><b id="aidCount">—</b></div>
+  <div class="stat-pair"><span>Music points</span><b id="musicCount">—</b></div>
+  <div class="stat-pair"><span>Chip timing</span><b>Mylaps RFID</b></div>
+  <div class="stat-pair"><span>Contact</span><b>+352 26 68 77 01</b></div>
+</details>
 
-<div class="grid">
-  <div class="card span-12">
-    <h2>Race-day gear checklist <span class="h2-tag">saves locally</span>
-      <button class="btn ghost" id="ckEditToggle" style="margin-left:auto;font-size:11px;padding:6px 10px">✎ Edit</button>
-    </h2>
-    <ul class="checklist" id="checklist"></ul>
-    <div id="ckAddForm" style="display:none;gap:8px;margin-top:12px;max-width:480px">
-      <input type="text" id="ckNew" placeholder="Add an item…" />
-      <button class="btn" id="ckAdd">+ Add</button>
-    </div>
-    <div class="small" style="margin-top:10px"><a href="#" id="ckreset" style="color:var(--accent)">reset to defaults</a></div>
+<details class="section">
+  <summary>Race-day gear checklist <span class="h2-tag">saves locally</span></summary>
+  <div style="display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px">
+    <button class="btn ghost" id="ckEditToggle" style="font-size:11px;padding:6px 10px">✎ Edit</button>
   </div>
-</div>
+  <ul class="checklist" id="checklist"></ul>
+  <div id="ckAddForm" style="display:none;gap:8px;margin-top:12px;max-width:480px">
+    <input type="text" id="ckNew" placeholder="Add an item…" />
+    <button class="btn" id="ckAdd">+ Add</button>
+  </div>
+  <div class="small" style="margin-top:10px"><a href="#" id="ckreset" style="color:var(--accent)">reset to defaults</a></div>
+</details>
 
 <div class="footer">
   Crew tracker for Vincent · Cheyenne · Rafael · Clément · Eric · route geometry, km markers, aid stations, music points
